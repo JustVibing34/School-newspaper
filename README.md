@@ -37,17 +37,6 @@ The Fessy Observer is a school newspaper-inspired website with:
 - `privacy.html` — the full Privacy Policy (about 20,000 words). To change it, edit this page, update its dates and version history, and bump `POLICY_VERSION` in `settings.js` so everyone is asked to agree again.
 - `firestore.rules` — database rules; **needed for the flower counter** (paste into Firebase → Firestore → Rules → Publish)
 
-## 🔐 Google login
-
-Login uses Firebase (free tier is plenty). Until `firebase-config.js` is filled in, the site works normally and the login button says it isn't set up yet.
-
-1. Go to [console.firebase.google.com](https://console.firebase.google.com) and create a project.
-2. **Build → Authentication → Get started → Sign-in method → Google → Enable.**
-3. **Authentication → Settings → Authorized domains** → add `fessyobserverofficial.netlify.app` (`localhost` is already there for testing).
-4. **Project settings (gear) → Your apps → Web (`</>`)** → register an app, then copy `apiKey`, `authDomain`, `projectId`, `appId` into `firebase-config.js`.
-5. Deploy to Netlify. (Sign-in doesn't work when opening the HTML files directly from your computer; use the website or a local server.)
-
-The Firebase config values are meant to be public.
 
 ## 🌐 URL
 
