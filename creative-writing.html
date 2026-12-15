@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Writing | The Fessy Observer</title>
+    <meta name="description" content="Creative writing and fill-in-the-blank stories from the Fessenden School weekly bulletin." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="magazine.css" />
+    <script src="settings.js"></script>
+  </head>
+  <body>
+    <div class="bg-lines" aria-hidden="true">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <g class="base">
+          <path d="M-100 170 C 320 110, 760 250, 1700 130" />
+          <path d="M-100 430 C 420 370, 920 520, 1700 390" />
+          <path d="M-100 710 C 360 650, 1020 820, 1700 670" />
+          <path d="M-100 930 C 520 870, 1100 980, 1700 900" />
+          <path d="M260 -100 C 330 300, 420 700, 520 1100" />
+          <path d="M1180 -100 C 1250 320, 1330 700, 1420 1100" />
+        </g>
+        <path class="run ink" pathLength="1000" style="--t: 22s; --d: -3s" d="M-100 170 C 320 110, 760 250, 1700 130" />
+        <path class="run rd" pathLength="1000" style="--t: 17s; --d: -9s" d="M-100 430 C 420 370, 920 520, 1700 390" />
+        <path class="run ink" pathLength="1000" style="--t: 26s; --d: -14s" d="M-100 710 C 360 650, 1020 820, 1700 670" />
+        <path class="run rd" pathLength="1000" style="--t: 20s; --d: -5s" d="M-100 930 C 520 870, 1100 980, 1700 900" />
+        <path class="run ink" pathLength="1000" style="--t: 19s; --d: -11s" d="M260 -100 C 330 300, 420 700, 520 1100" />
+        <path class="run rd" pathLength="1000" style="--t: 24s; --d: -2s" d="M1180 -100 C 1250 320, 1330 700, 1420 1100" />
+      </svg>
+    </div>
+
+    <div class="topbar">
+      <div class="paper-price-row mono">
+        <span data-daily="date"></span>
+        <span class="sep hide-sm" aria-hidden="true"></span>
+        <span class="hide-sm">$0.00 / €0.00 / £0.00</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="The Fessy Observer, home">
+          <span class="shield" aria-hidden="true"></span>
+          <span class="wordmark"><i>The</i> Fessy Observer</span>
+        </a>
+        <nav class="mono" aria-label="Sections">
+          <a href="index.html">Home</a>
+          <a class="on" aria-current="page" href="creative-writing.html">Creative Writing</a>
+          <a href="campus.html">Campus</a>
+          <a href="interviews.html">Interviews</a>
+          <a href="lunch.html">Lunch</a>
+          <a href="sports.html">Sports</a>
+          <a href="games.html">Games</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="page-hero">
+          <span class="eyebrow mono">Section · Creative Writing</span>
+          <h1>Creative Writing</h1>
+          <p class="lede">Stories, word games, and writing from the student community.</p>
+          <div class="byline mono"><span data-daily="date"></span><span>Vol. 1</span></div>
+        </section>
+
+        <div class="section-head">
+          <h2>Featured</h2>
+          <span class="mono red">In memoriam</span>
+        </div>
+        <section class="stack">
+          <a class="panel tribute-card" href="desmond.html">
+            <span class="tribute-card-photo"><img src="images/desmond.png" alt="" /></span>
+            <span class="tribute-card-body">
+              <span class="kicker mono red">Tribute · Class of 2024</span>
+              <span class="tribute-card-title">A Tribute to Desmond: Gone Too Soon, Never Forgotten</span>
+              <span class="tribute-card-desc">Teachers, coaches, students, and his family remember Desmond Baugh: a kind, curious leader whose impact lives on at Fessenden.</span>
+              <span class="read mono"><span>Read the tribute</span><span class="arrow" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </section>
+
+        <div class="section-head">
+          <h2>Word Game</h2>
+          <span class="mono red">A Day at Fessenden</span>
+        </div>
+        <section class="stack">
+          <button type="button" class="panel writing madlib-launch" id="madlib-open" aria-expanded="false" aria-controls="madlib-form">
+            <span class="kicker mono red">Word game</span>
+            <span class="madlib-launch-title">Fill in the Missing Words</span>
+            <span class="madlib-launch-desc">“A Day at Fessenden” is missing 21 words. Fill them in without peeking, hit submit, and watch your words fly into the story.</span>
+            <span class="madlib-btn madlib-btn-primary madlib-launch-cta">Open ↗</span>
+          </button>
+
+          <form class="panel madlib-form" id="madlib-form" autocomplete="off" hidden>
+            <div class="madlib-head">
+              <span class="kicker mono red">Fill in the blanks</span>
+              <span class="madlib-progress-text" id="madlib-progress-text">0 of 21 words</span>
+            </div>
+            <div class="madlib-progress" aria-hidden="true"><span id="madlib-progress-bar"></span></div>
+            <p class="madlib-hint">No peeking at the story! Press <kbd>Enter</kbd> to jump to the next word.</p>
+            <div class="madlib-fields" id="madlib-fields"></div>
+            <div class="madlib-actions">
+              <button type="submit" class="madlib-btn madlib-btn-primary">Write my story ✎</button>
+              <button type="button" class="madlib-btn" id="madlib-random">Surprise me</button>
+            </div>
+          </form>
+
+          <article class="panel madlib-story" id="madlib-story" hidden>
+            <div class="madlib-head">
+              <span class="kicker mono red">Creative Writing · A Day at Fessenden</span>
+              <span class="madlib-progress-text" id="madlib-landed"></span>
+            </div>
+            <div class="word-tray" id="word-tray" aria-hidden="true"></div>
+            <p class="madlib-text" id="madlib-text"></p>
+            <p class="madlib-fin" id="madlib-fin" hidden>The End</p>
+            <div class="madlib-actions">
+              <button type="button" class="madlib-btn madlib-btn-primary" id="madlib-again" hidden>Try new words</button>
+              <button type="button" class="madlib-btn" id="madlib-copy" hidden>Copy story</button>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap mono">
+        <span>The Fessy Observer · Made by students, for the school.</span>
+        <em>carpe alius diem</em>
+        <p class="copyright">© 2026 The Fessy Observer. All rights reserved. <span aria-hidden="true">·</span> <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+    <style>
+      .tribute-card {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 28px;
+        align-items: center;
+        border-top-color: var(--rose);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .tribute-card:hover { transform: translateY(-2px); box-shadow: 0 22px 34px rgba(163, 22, 74, 0.12); }
+      .tribute-card-photo { display: block; aspect-ratio: 4 / 5; }
+      .tribute-card-photo img { display: block; width: 100%; height: 100%; border: 1px solid var(--line); object-fit: cover; object-position: 50% 20%; }
+      .tribute-card-body { display: grid; justify-items: start; gap: 10px; }
+      .tribute-card-title { font: 400 clamp(1.9rem, 3.4vw, 2.8rem) / 1.15 "Great Vibes", cursive; color: var(--rose); }
+      .tribute-card-desc { color: var(--muted); line-height: 1.7; max-width: 60ch; }
+      .tribute-card .read span:first-child { border-bottom-color: var(--rose); }
+      .tribute-card .read .arrow { color: var(--rose); }
+      .tribute-card:hover .read .arrow { transform: translateX(4px); }
+      @media (max-width: 560px) { .tribute-card { grid-template-columns: 96px 1fr; gap: 16px; } }
+
+      .madlib-launch {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+        width: 100%;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border-top: 4px solid var(--red);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .madlib-launch:hover { box-shadow: 0 22px 34px rgba(17, 17, 17, 0.14); border-color: rgba(191, 30, 46, 0.45); }
+      .madlib-launch:hover .madlib-launch-cta { transform: translateY(-2px); }
+      .madlib-launch:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+      .madlib-launch .kicker { margin: 0; }
+      .madlib-launch-title { font: 700 clamp(1.9rem, 3.4vw, 2.6rem) / 1.08 "Cormorant Garamond", serif; }
+      .madlib-launch-desc { color: var(--muted); line-height: 1.7; max-width: 60ch; }
+      .madlib-launch-cta { display: inline-flex; align-items: center; margin-top: 6px; }
+
+      .madlib-form, .madlib-story { animation: panel-in 0.45s ease both; }
+      @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } }
+      .madlib-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+      .madlib-progress-text { font: italic 400 0.92rem "Libre Baskerville", serif; color: var(--muted); }
+      .madlib-progress { height: 6px; margin: 14px 0 0; background: var(--blush); border-radius: 99px; overflow: hidden; }
+      .madlib-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red-deep), var(--red)); border-radius: inherit; transition: width 0.35s ease; }
+      .madlib-hint { margin: 14px 0 22px; font-size: 0.88rem; color: var(--muted); }
+      .madlib-hint kbd { font: 600 0.72rem "IBM Plex Mono", monospace; padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: #fff; }
+
+      .madlib-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+      .madlib-field {
+        position: relative;
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 4px 12px;
+        align-items: center;
+        padding: 12px 14px 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      }
+      .madlib-field:focus-within { border-color: var(--red); box-shadow: 0 8px 20px rgba(191, 30, 46, 0.1); transform: translateY(-1px); }
+      .madlib-num {
+        grid-row: span 2;
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid var(--red);
+        color: var(--red);
+        font: 600 0.75rem "IBM Plex Mono", monospace;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      }
+      .madlib-field.done .madlib-num { background: var(--red); color: #fff; transform: scale(1.05); }
+      .madlib-field.done .madlib-num::before { content: "✓"; font-size: 0.85rem; }
+      .madlib-field.done .madlib-num span { display: none; }
+      .madlib-type { font: italic 400 0.8rem "Libre Baskerville", serif; color: var(--muted); }
+      .madlib-field input {
+        width: 100%;
+        min-width: 0;
+        padding: 2px 0 4px;
+        border: 0;
+        border-bottom: 1.5px dashed rgba(30, 30, 29, 0.3);
+        background: transparent;
+        font: 700 1.05rem "Libre Baskerville", serif;
+        color: var(--ink);
+      }
+      .madlib-field input::placeholder { font-weight: 400; color: #b9b3ae; }
+      .madlib-field input:focus { outline: none; border-bottom: 1.5px solid var(--red); }
+      .madlib-field.done input { border-bottom-style: solid; border-bottom-color: var(--red); }
+
+      .madlib-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .madlib-btn {
+        min-height: 50px;
+        padding: 0 26px;
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        font: 700 0.72rem "IBM Plex Mono", monospace;
+        letter-spacing: 0.14rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+      .madlib-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 18px rgba(17, 17, 17, 0.1); }
+      .madlib-btn-primary { background: var(--red); border-color: var(--red); color: #fff; }
+
+      .word-tray {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 16px 0 20px;
+        margin-bottom: 8px;
+        border-bottom: 1px dashed var(--line);
+      }
+      .word-tray.empty { display: none; }
+      .word-chip, .word-flyer {
+        display: inline-block;
+        padding: 6px 14px;
+        background: #fff;
+        color: var(--red-deep);
+        border: 1.5px solid var(--red);
+        border-radius: 999px;
+        font: 700 0.95rem "Libre Baskerville", serif;
+        box-shadow: 0 6px 14px rgba(122, 15, 26, 0.12);
+        white-space: nowrap;
+        animation: chip-in 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+      }
+      .word-chip.launched { visibility: hidden; }
+      .word-flyer { position: absolute; z-index: 100; margin: 0; pointer-events: none; animation: none; background: var(--red); color: #fff; }
+      @keyframes chip-in { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+
+      .madlib-story .madlib-text {
+        font: 400 clamp(1.02rem, 1.6vw, 1.2rem) / 2.6 "Libre Baskerville", serif;
+        color: var(--ink);
+        margin: 0 0 22px;
+      }
+      .blank {
+        position: relative;
+        display: inline-block;
+        min-width: 3.5em;
+        padding: 0 0.3em;
+        line-height: 1.35;
+        text-align: center;
+        border-bottom: 2px dotted rgba(30, 30, 29, 0.35);
+        color: transparent;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+        background: linear-gradient(transparent 55%, rgba(242, 160, 171, 0.55) 55%, rgba(242, 160, 171, 0.55) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+        transition: color 0.3s ease, border-color 0.3s ease, background-size 0.5s cubic-bezier(0.6, 0, 0.3, 1);
+      }
+      .blank::after {
+        content: attr(data-label);
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 50%;
+        transform: translateX(-50%);
+        font: 600 0.5rem / 1.4 "IBM Plex Mono", monospace;
+        letter-spacing: 0.06rem;
+        text-transform: uppercase;
+        color: var(--soft);
+        white-space: nowrap;
+        transition: opacity 0.3s ease;
+      }
+      .blank.next { border-bottom-color: var(--red); }
+      .blank.filled {
+        color: var(--red-deep);
+        border-bottom: 2px solid var(--red);
+        background-size: 100% 100%;
+        animation: blank-settle 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+      }
+      .blank.filled::after { opacity: 0.7; }
+      @keyframes blank-settle {
+        0% { transform: translateY(-4px); }
+        100% { transform: translateY(0); }
+      }
+      .madlib-fin {
+        margin: 6px 0 22px;
+        text-align: center;
+        font: 400 2.4rem/1 "Great Vibes", cursive;
+        color: var(--red);
+        animation: panel-in 0.6s ease both;
+      }
+    </style>
+
+    <script>
+      (() => {
+        // Each {label} is a blank; the form asks for the words in the same order.
+        const STORY = 'In science class today, we had a lab about {noun}. We tried to {verb} elephant toothpaste, until my group put the wrong amount of {chemical} and the {adjective} foam got all over us. Later in English, we worked on our {plural noun} until the power went out, and it wasn’t until the end of class that the {noun} turned on again. Our teacher then assigned us the rest of our {plural noun} for homework. Finally, I was {adjective} for lunch, until I realized that it was {type of food (plural)}. I went to the salad bar to make a sandwich with {type of food (plural)} until I {past-tense verb} it and decided otherwise. In Help and Work, I went to see my math teacher to help study for the test in {number} days. However, he was at an away game versus another school in {location}. Finally, at {sport} practice, we were {verb ending in -ing} when I got {past-tense verb} by the ball. When I finally arrived at {location}, I got in {noun}, pulled the {plural noun} over my {body part}, and declared today the most {adjective} day in history.';
+
+        // Example words: shown as hints, and used by "Surprise me".
+        const IDEAS = {
+          'noun': ['volcano', 'penguin', 'trampoline', 'banana', 'robot', 'canoe'],
+          'verb': ['juggle', 'bake', 'paint', 'launch', 'tickle'],
+          'chemical': ['baking soda', 'glitter', 'vinegar', 'hot sauce'],
+          'adjective': ['sparkly', 'gigantic', 'sticky', 'glorious', 'grumpy', 'fuzzy'],
+          'plural noun': ['pancakes', 'socks', 'dinosaurs', 'pillows', 'kazoos', 'marshmallows'],
+          'type of food (plural)': ['tacos', 'pickles', 'meatballs', 'waffles'],
+          'past-tense verb': ['sniffed', 'tripped', 'hugged', 'sneezed on', 'smacked'],
+          'number': ['7', '42', '3', '1,000'],
+          'location': ['Paris', 'the moon', 'Antarctica', 'the library', 'Tokyo'],
+          'sport': ['hockey', 'squash', 'lacrosse', 'soccer'],
+          'verb ending in -ing': ['dancing', 'napping', 'yodeling', 'sprinting'],
+          'body part': ['elbow', 'nose', 'knees', 'eyebrows'],
+        };
+        const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+        const parts = STORY.split(/\{([^}]+)\}/); // even = plain text, odd = blank label
+        const labels = parts.filter((_, i) => i % 2);
+
+        const form = document.getElementById('madlib-form');
+        const fields = document.getElementById('madlib-fields');
+        const story = document.getElementById('madlib-story');
+        const tray = document.getElementById('word-tray');
+        const text = document.getElementById('madlib-text');
+        const again = document.getElementById('madlib-again');
+        const copy = document.getElementById('madlib-copy');
+        const fin = document.getElementById('madlib-fin');
+        const landedOut = document.getElementById('madlib-landed');
+        const progressText = document.getElementById('madlib-progress-text');
+        const progressBar = document.getElementById('madlib-progress-bar');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.effects === 'off';
+
+        labels.forEach((label, i) => {
+          const wrap = document.createElement('label');
+          wrap.className = 'madlib-field';
+          const num = document.createElement('span');
+          num.className = 'madlib-num';
+          num.innerHTML = `<span>${i + 1}</span>`;
+          const type = document.createElement('span');
+          type.className = 'madlib-type';
+          type.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+          const input = document.createElement('input');
+          input.name = `w${i}`;
+          input.required = true;
+          input.maxLength = 40;
+          input.placeholder = `e.g. ${pick(IDEAS[label] || ['something'])}`;
+          input.enterKeyHint = i === labels.length - 1 ? 'done' : 'next';
+          if (label === 'number') input.inputMode = 'numeric';
+          wrap.append(num, type, input);
+          fields.append(wrap);
+        });
+        const inputs = [...fields.querySelectorAll('input')];
+
+        function updateProgress() {
+          let done = 0;
+          inputs.forEach((input) => {
+            const ok = input.value.trim() !== '';
+            input.closest('.madlib-field').classList.toggle('done', ok);
+            if (ok) done++;
+          });
+          progressText.textContent = done === inputs.length ? 'All 21 words. Ready!' : `${done} of ${inputs.length} words`;
+          progressBar.style.width = `${(done / inputs.length) * 100}%`;
+        }
+        fields.addEventListener('input', updateProgress);
+
+        // Enter jumps to the next empty word instead of submitting early.
+        fields.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' || !e.target.matches('input')) return;
+          const i = inputs.indexOf(e.target);
+          const next = inputs.slice(i + 1).concat(inputs.slice(0, i)).find((input) => !input.value.trim());
+          if (next) { e.preventDefault(); next.focus(); }
+        });
+
+        document.getElementById('madlib-random').addEventListener('click', () => {
+          inputs.forEach((input, i) => { if (!input.value.trim()) input.value = pick(IDEAS[labels[i]] || ['thing']); });
+          updateProgress();
+        });
+
+        // The game starts closed; the "Fill in the Missing Words" card opens it.
+        const open = document.getElementById('madlib-open');
+        open.addEventListener('click', () => {
+          open.hidden = true;
+          open.setAttribute('aria-expanded', 'true');
+          form.hidden = false;
+          form.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          inputs[0].focus({ preventScroll: true });
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const words = inputs.map((input) => input.value.trim());
+          const empty = inputs.find((input, i) => !words[i]);
+          if (empty) { empty.value = ''; empty.reportValidity(); return; }
+          reveal(words);
+        });
+
+        again.addEventListener('click', () => {
+          story.hidden = true;
+          again.hidden = true;
+          copy.hidden = true;
+          fin.hidden = true;
+          form.hidden = false;
+          form.reset();
+          updateProgress();
+          form.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          inputs[0].focus({ preventScroll: true });
+        });
+
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(text.textContent);
+            copy.textContent = 'Copied!';
+          } catch (err) {
+            copy.textContent = 'Couldn’t copy';
+          }
+          setTimeout(() => { copy.textContent = 'Copy story'; }, 1800);
+        });
+
+        function finish() {
+          tray.classList.add('empty');
+          landedOut.textContent = 'Your story is complete';
+          fin.hidden = false;
+          again.hidden = false;
+          copy.hidden = false;
+        }
+
+        function reveal(words) {
+          // The blanks are sized to their words from the start (the text stays invisible until it lands),
+          // so nothing shifts around while words are in the air.
+          text.replaceChildren();
+          tray.replaceChildren();
+          tray.classList.remove('empty');
+          fin.hidden = true;
+          const blanks = [];
+          const chips = [];
+          parts.forEach((part, i) => {
+            if (i % 2 === 0) { text.append(part); return; }
+            const word = words[blanks.length];
+            const blank = document.createElement('span');
+            blank.className = 'blank';
+            blank.dataset.label = part;
+            blank.textContent = word;
+            text.append(blank);
+            blanks.push(blank);
+            const chip = document.createElement('span');
+            chip.className = 'word-chip';
+            chip.style.animationDelay = `${chips.length * 30}ms`;
+            chip.textContent = word;
+            tray.append(chip);
+            chips.push(chip);
+          });
+
+          form.hidden = true;
+          story.hidden = false;
+          story.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+
+          if (reduced || !Element.prototype.animate) {
+            blanks.forEach((b) => b.classList.add('filled'));
+            finish();
+            return;
+          }
+
+          // Words fly in one at a time, in reading order, each one landing before the next takes off.
+          let i = 0;
+          landedOut.textContent = `0 of ${blanks.length} words placed`;
+          const next = () => {
+            if (i === chips.length) { finish(); return; }
+            const n = i++;
+            blanks[n].classList.add('next');
+            fly(chips[n], blanks[n], () => {
+              blanks[n].classList.remove('next');
+              landedOut.textContent = `${n + 1} of ${blanks.length} words placed`;
+            });
+            setTimeout(next, 260);
+          };
+          setTimeout(next, 700);
+        }
+
+        // Launch a copy of the word chip from the tray and arc it softly into its blank.
+        function fly(chip, blank, done) {
+          const from = chip.getBoundingClientRect();
+          const to = blank.getBoundingClientRect();
+          const flyer = chip.cloneNode(true);
+          flyer.className = 'word-flyer';
+          flyer.style.left = `${from.left + scrollX}px`;
+          flyer.style.top = `${from.top + scrollY}px`;
+          document.body.append(flyer);
+          chip.classList.add('launched');
+
+          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+          const lift = 50 + Math.min(Math.abs(dx) * 0.12, 60);
+          const tilt = (Math.random() - 0.5) * 14;
+          flyer.animate(
+            [
+              { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+              { transform: `translate(${dx * 0.15}px, ${dy * 0.15 - lift * 0.6}px) scale(1.12) rotate(${tilt}deg)`, offset: 0.2 },
+              { transform: `translate(${dx * 0.6}px, ${dy * 0.6 - lift}px) scale(1.05) rotate(${tilt / 2}deg)`, offset: 0.6 },
+              { transform: `translate(${dx}px, ${dy}px) scale(0.85) rotate(0deg)`, opacity: 0.3 },
+            ],
+            { duration: 950, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+          ).onfinish = () => {
+            flyer.remove();
+            blank.classList.add('filled');
+            done();
+          };
+        }
+      })();
+    </script>
+
+    <script src="daily.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="handwrite.js"></script>
+    <script src="tribute.js"></script>
+  </body>
+</html>

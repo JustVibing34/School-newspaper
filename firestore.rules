@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Leaderboards: anyone can read; a signed-in player can only write their own row,
+// and only to raise their score.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Flower counter for the Desmond tribute: anyone can read it, and each write may only add one flower.
+    match /tributes/{tribute} {
+      allow read: if true;
+      allow create: if tribute == 'desmond'
+        && request.resource.data.keys().hasOnly(['flowers'])
+        && request.resource.data.flowers == 1;
+      allow update: if tribute == 'desmond'
+        && request.resource.data.keys().hasOnly(['flowers'])
+        && request.resource.data.flowers == resource.data.flowers + 1;
+    }
+
+    // Desmond's Garden: anyone can read the messages; signed-in visitors can plant
+    // a flower under their own account, and can remove only their own.
+    match /tributes/{tribute}/garden/{flowerId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && tribute == 'desmond'
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'message', 'flower', 'color', 'x', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 240
+        && request.resource.data.flower in ['rose', 'tulip', 'daisy', 'cosmos']
+        && request.resource.data.color in ['red', 'pink', 'white', 'yellow', 'lavender']
+        && request.resource.data.x is number
+        && request.resource.data.x >= 0
+        && request.resource.data.x <= 1
+        && request.resource.data.createdAt == request.time;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    match /leaderboards/{game}/scores/{uid} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && game in ['stack', 'jet', 'bounce', 'drift', 'orbit']
+        && validScore();
+
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && validScore()
+        && request.resource.data.score > resource.data.score;
+
+      function validScore() {
+        return request.resource.data.keys().hasOnly(['name', 'photo', 'score', 'updatedAt'])
+          && request.resource.data.score is int
+          && request.resource.data.score > 0
+          && request.resource.data.score < 100000
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 60;
+      }
+    }
+  }
+}

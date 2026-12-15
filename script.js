@@ -7,6 +7,10 @@ let deleting = false;
 
 function tick() {
   if (!textElement) return;
+  if (document.documentElement.dataset.effects === 'off') {
+    textElement.textContent = phrase;
+    return;
+  }
 
   if (!deleting) {
     textElement.textContent = phrase.slice(0, index + 1);

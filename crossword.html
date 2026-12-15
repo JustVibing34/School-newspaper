@@ -3,70 +3,392 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crossword | The Fessy Observer</title>
+    <title>Fessenden Crossword | The Fessy Observer</title>
+    <meta name="description" content="The Fessenden Crossword: school history, traditions, and famous alumni." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="magazine.css" />
+    <script src="settings.js"></script>
   </head>
   <body>
-    <div class="background-bars" aria-hidden="true"></div>
-    <div class="page-shell">
-      <header class="masthead">
-        <div class="paper-price-row"><span>$0.00 / €0.00 / £0.00</span></div>
-        <div class="masthead-inner">
-          <div class="school-mark" aria-label="Fessenden School logo">
-            <div class="logo-box" aria-hidden="true">
-              <div class="logo-header">FESSENDEN</div>
-              <div class="shield-wrap">
-                <div class="shield-left"></div>
-                <div class="shield-right"></div>
-                <div class="shield-monogram">F</div>
-              </div>
-              <div class="logo-footer">LABOR OMNIA VINCIT</div>
-            </div>
-          </div>
-          <div class="title-cluster">
-            <h1 class="masthead-title">
-              <span class="title-small">The</span>
-              <span class="title-contrast">Fessy</span>
-              <span class="title-large">Observer</span>
-            </h1>
-            <div class="subhead-row">
-              <span>The Fessenden School Weekly Bulletin.</span>
-              <span>Made by students, for the school.</span>
-            </div>
-          </div>
-        </div>
-        <nav class="section-tabs" aria-label="Section tabs">
-          <a class="tab home-tab" href="index.html">Home</a>
-          <a class="tab" href="campus.html">Campus and Residential</a>
-          <a class="tab" href="interviews.html">Interviews</a>
-          <a class="tab" href="lunch.html">Lunch</a>
-          <a class="tab" href="sports.html">Sports</a>
-          <a class="tab" href="games.html">Games</a>
-        </nav>
-      </header>
+    <div class="bg-lines" aria-hidden="true">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <g class="base">
+          <path d="M-100 170 C 320 110, 760 250, 1700 130" />
+          <path d="M-100 430 C 420 370, 920 520, 1700 390" />
+          <path d="M-100 710 C 360 650, 1020 820, 1700 670" />
+          <path d="M-100 930 C 520 870, 1100 980, 1700 900" />
+          <path d="M260 -100 C 330 300, 420 700, 520 1100" />
+          <path d="M1180 -100 C 1250 320, 1330 700, 1420 1100" />
+        </g>
+        <path class="run ink" pathLength="1000" style="--t: 22s; --d: -3s" d="M-100 170 C 320 110, 760 250, 1700 130" />
+        <path class="run rd" pathLength="1000" style="--t: 17s; --d: -9s" d="M-100 430 C 420 370, 920 520, 1700 390" />
+        <path class="run ink" pathLength="1000" style="--t: 26s; --d: -14s" d="M-100 710 C 360 650, 1020 820, 1700 670" />
+        <path class="run rd" pathLength="1000" style="--t: 20s; --d: -5s" d="M-100 930 C 520 870, 1100 980, 1700 900" />
+        <path class="run ink" pathLength="1000" style="--t: 19s; --d: -11s" d="M260 -100 C 330 300, 420 700, 520 1100" />
+        <path class="run rd" pathLength="1000" style="--t: 24s; --d: -2s" d="M1180 -100 C 1250 320, 1330 700, 1420 1100" />
+      </svg>
+    </div>
 
-      <main class="section-content page-panel">
-        <section class="feature-layout">
-          <div class="panel-card">
-            <h2>Daily Crossword</h2>
-            <p>Test your clues, solve the grid, and see if you can catch the hidden campus theme.</p>
-            <div class="crossword-grid" aria-label="Crossword puzzle">
-              <span class="empty"></span><span class="empty"></span><span class="empty"></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span class="empty"></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span class="empty"></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span class="empty"></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="empty"></span>
+    <div class="topbar">
+      <div class="paper-price-row mono">
+        <span data-daily="date"></span>
+        <span class="sep hide-sm" aria-hidden="true"></span>
+        <span class="hide-sm">$0.00 / €0.00 / £0.00</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="The Fessy Observer, home">
+          <span class="shield" aria-hidden="true"></span>
+          <span class="wordmark"><i>The</i> Fessy Observer</span>
+        </a>
+        <nav class="mono" aria-label="Sections">
+          <a href="index.html">Home</a>
+          <a href="creative-writing.html">Creative Writing</a>
+          <a href="campus.html">Campus</a>
+          <a href="interviews.html">Interviews</a>
+          <a href="lunch.html">Lunch</a>
+          <a href="sports.html">Sports</a>
+          <a class="on" aria-current="page" href="games.html">Games</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="page-hero">
+          <span class="eyebrow mono">Games · Crossword</span>
+          <h1>The Fessenden Crossword</h1>
+          <p class="lede">School history, traditions, and one very famous alumnus. Click a square (click again to switch direction), type your answer, and use the arrow keys to move.</p>
+          <div class="byline mono"><span data-daily="date"></span><span>7 clues</span><span id="xw-time">0:00</span></div>
+        </section>
+
+        <div class="section-head">
+          <h2>Today’s Grid</h2>
+          <span class="mono red">Fessy trivia</span>
+        </div>
+
+        <section class="xw-layout">
+          <div class="panel xw-board">
+            <div class="xw-now" id="xw-now" aria-live="polite"></div>
+            <div class="xw-scroll"><div class="xw-grid" id="xw-grid" role="grid" aria-label="Crossword grid"></div></div>
+            <div class="xw-progress"><span id="xw-bar"></span></div>
+            <div class="xw-bar">
+              <button type="button" class="madlib-btn madlib-btn-primary" id="xw-check">Check</button>
+              <button type="button" class="madlib-btn" id="xw-reveal">Reveal word</button>
+              <button type="button" class="madlib-btn" id="xw-clear">Clear</button>
+              <span class="xw-msg" id="xw-msg" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="panel xw-clues">
+            <div>
+              <h3>Across</h3>
+              <ol id="xw-across"></ol>
+            </div>
+            <div>
+              <h3>Down</h3>
+              <ol id="xw-down"></ol>
             </div>
           </div>
         </section>
-      </main>
-    </div>
+
+        <div class="xw-solved" id="xw-solved" hidden>
+          <p class="xw-solved-title">Solved!</p>
+          <p>You finished the Fessenden Crossword in <b id="xw-final"></b>. Labor omnia vincit.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap mono">
+        <span>The Fessy Observer · Made by students, for the school.</span>
+        <em>carpe alius diem</em>
+        <p class="copyright">© 2026 The Fessy Observer. All rights reserved. <span aria-hidden="true">·</span> <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+    <style>
+      .madlib-btn {
+        min-height: 46px;
+        padding: 0 22px;
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        font: 700 0.7rem "IBM Plex Mono", monospace;
+        letter-spacing: 0.14rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .madlib-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 18px rgba(17, 17, 17, 0.1); }
+      .madlib-btn-primary { background: var(--red); border-color: var(--red); color: #fff; }
+
+      .xw-layout { display: grid; grid-template-columns: auto minmax(280px, 1fr); gap: 28px; align-items: start; padding: 28px 0 40px; }
+      .xw-board { border-top-color: var(--red); }
+      .xw-now {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 3.2em;
+        margin-bottom: 18px;
+        padding: 10px 16px;
+        background: var(--blush);
+        border-left: 4px solid var(--red);
+        font: 400 1rem/1.45 "Libre Baskerville", serif;
+      }
+      .xw-now b { flex: none; font: 700 0.7rem "IBM Plex Mono", monospace; letter-spacing: 0.12rem; text-transform: uppercase; color: var(--red-deep); }
+      .xw-scroll { overflow-x: auto; padding: 4px 2px 8px; }
+      .xw-grid { --sz: 34px; display: grid; gap: 3px; width: max-content; margin: 0 auto; }
+      .xw-cell { position: relative; width: var(--sz); height: var(--sz); }
+      .xw-cell.empty { visibility: hidden; }
+      .xw-cell input {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 1.5px solid var(--ink);
+        border-radius: 4px;
+        background: #fff;
+        color: var(--ink);
+        text-align: center;
+        text-transform: uppercase;
+        font: 700 1.05rem "Libre Baskerville", serif;
+        caret-color: transparent;
+        outline: none;
+        box-shadow: 0 2px 0 rgba(30, 30, 29, 0.12);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .xw-cell input.word { background: #f6e3e5; }
+      .xw-cell input.active { background: var(--red); color: #fff; border-color: var(--red-deep); transform: scale(1.06); }
+      .xw-cell input.ok { color: #1e7a3c; }
+      .xw-cell input.bad { color: var(--red); background: #fff1f1; animation: xw-shake 0.35s ease; }
+      .xw-cell input.active.ok, .xw-cell input.active.bad { color: #fff; }
+      .xw-cell input.done { animation: xw-wave 0.6s ease both; animation-delay: var(--w, 0s); }
+      @keyframes xw-shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+      @keyframes xw-wave { 40% { transform: translateY(-6px); background: #e8f4ea; } }
+      .xw-cell .num { position: absolute; top: 2px; left: 3px; z-index: 1; font: 600 0.55rem "IBM Plex Mono", monospace; color: var(--muted); pointer-events: none; }
+      .xw-cell input.active + .num, .xw-cell .num.on-active { color: #fff; }
+      .xw-progress { height: 5px; margin: 14px 0 0; background: var(--blush); border-radius: 99px; overflow: hidden; }
+      .xw-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--red-deep), var(--red)); transition: width 0.3s ease; }
+      .xw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+      .xw-msg { font: italic 400 0.95rem "Libre Baskerville", serif; color: var(--muted); }
+
+      .xw-clues { display: grid; gap: 24px; }
+      .xw-clues h3 { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font: 700 1.5rem/1 "Cormorant Garamond", serif; }
+      .xw-clues ol { margin: 0; padding: 0; list-style: none; }
+      .xw-clues li {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 10px;
+        padding: 10px 10px;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      .xw-clues li:hover { background: rgba(242, 224, 225, 0.6); }
+      .xw-clues li.on { background: var(--blush); box-shadow: inset 3px 0 0 var(--red); }
+      .xw-clues li.solved { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(191, 30, 46, 0.5); }
+      .xw-clues li span:first-child { font: 700 0.8rem "IBM Plex Mono", monospace; color: var(--red); padding-top: 2px; }
+
+      .xw-solved { margin: 0 0 72px; padding: 32px; text-align: center; background: var(--blush); border-top: 4px solid var(--red); animation: xw-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+      .xw-solved p { margin: 0; color: var(--muted); }
+      .xw-solved-title { font: 400 3rem/1.1 "Great Vibes", cursive; color: var(--red) !important; margin-bottom: 6px !important; }
+      @keyframes xw-pop { from { transform: scale(0.94); opacity: 0; } }
+      @media (max-width: 1120px) { .xw-layout { grid-template-columns: 1fr; } .xw-clues { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 720px) { .xw-grid { --sz: 26px; } .xw-cell input { font-size: 0.85rem; } .xw-cell .num { font-size: 0.45rem; top: 1px; left: 2px; } .xw-clues { grid-template-columns: 1fr; } }
+    </style>
+
+    <script>
+      (() => {
+        const ENTRIES = [
+          { n: 1, d: 'A', r: 0, c: 3, a: 'CHRISTOPHERLLOYD', k: 'Famous alumnus who starred in Back to the Future (16)' },
+          { n: 5, d: 'A', r: 8, c: 0, a: 'LABOROMNIAVINCIT', k: 'Fessenden’s motto, in Latin: “Work conquers all” (3 words, 16 letters)' },
+          { n: 6, d: 'A', r: 10, c: 8, a: '1903', k: 'Year our school was founded (4)' },
+          { n: 1, d: 'D', r: 0, c: 3, a: 'CROCKERMONRAD', k: 'The CM gym’s full name (13)' },
+          { n: 2, d: 'D', r: 0, c: 18, a: 'DIEGOLIU', k: 'Proctor of Memorial Hall (8)' },
+          { n: 3, d: 'D', r: 5, c: 8, a: 'APRIL1ST', k: 'Official day you can wear shorts again (8, includes a number)' },
+          { n: 4, d: 'D', r: 5, c: 15, a: 'HARTHOUSE', k: 'First building on Fessenden’s campus (9)' },
+        ];
+        const ROWS = 14, COLS = 19;
+        const cells = {}, nums = {};
+        const $ = (id) => document.getElementById(id);
+
+        ENTRIES.forEach((e, i) => {
+          e.i = i;
+          e.cells = [];
+          nums[`${e.r},${e.c}`] = e.n;
+          [...e.a].forEach((ch, j) => {
+            const r = e.r + (e.d === 'D' ? j : 0), c = e.c + (e.d === 'A' ? j : 0), k = `${r},${c}`;
+            (cells[k] = cells[k] || { r, c, ch, es: {} }).es[e.d] = e;
+            e.cells.push(k);
+          });
+        });
+
+        const grid = $('xw-grid');
+        grid.style.gridTemplateColumns = `repeat(${COLS}, var(--sz))`;
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+          const k = `${r},${c}`, div = document.createElement('div');
+          div.className = 'xw-cell';
+          if (!cells[k]) { div.classList.add('empty'); grid.append(div); continue; }
+          const input = document.createElement('input');
+          input.maxLength = 1;
+          input.autocomplete = 'off';
+          input.setAttribute('autocapitalize', 'characters');
+          input.setAttribute('aria-label', `Row ${r + 1}, column ${c + 1}`);
+          cells[k].el = input;
+          div.append(input);
+          if (nums[k]) { const b = document.createElement('span'); b.className = 'num'; b.textContent = nums[k]; div.append(b); }
+          input.addEventListener('focus', () => select(k));
+          input.addEventListener('mousedown', (ev) => {
+            if (cur === k && cells[k].es.A && cells[k].es.D) { ev.preventDefault(); dir = dir === 'A' ? 'D' : 'A'; select(k); }
+          });
+          input.addEventListener('input', () => {
+            input.value = input.value.toUpperCase().slice(-1);
+            input.classList.remove('ok', 'bad');
+            startTimer();
+            update();
+            if (input.value) step(1);
+          });
+          input.addEventListener('keydown', (ev) => {
+            const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[ev.key];
+            if (m) { ev.preventDefault(); move(k, m); }
+            else if (ev.key === 'Backspace' && !input.value) { ev.preventDefault(); step(-1); }
+            else if (ev.key === ' ' || ev.key === 'Tab') {
+              if (ev.key === 'Tab') { ev.preventDefault(); nextWord(ev.shiftKey ? -1 : 1); return; }
+              ev.preventDefault();
+              if (cells[k].es.A && cells[k].es.D) { dir = dir === 'A' ? 'D' : 'A'; select(k); }
+            }
+          });
+          grid.append(div);
+        }
+
+        let cur = null, dir = 'A';
+        const entryAt = (k) => { const o = cells[k].es; return o[dir] || o.A || o.D; };
+
+        function move(k, [dr, dc]) {
+          const [r, c] = k.split(',').map(Number);
+          dir = dr ? 'D' : 'A';
+          let nr = r + dr, nc = c + dc;
+          while (nr >= 0 && nc >= 0 && nr < ROWS && nc < COLS) {
+            const n = cells[`${nr},${nc}`];
+            if (n) { n.el.focus(); return; }
+            nr += dr; nc += dc;
+          }
+          select(k);
+        }
+        function step(s) {
+          const e = entryAt(cur), i = e.cells.indexOf(cur) + s;
+          if (i >= 0 && i < e.cells.length) cells[e.cells[i]].el.focus();
+        }
+        const ordered = [...ENTRIES].sort((a, b) => (a.d === b.d ? a.n - b.n : a.d === 'A' ? -1 : 1));
+        function nextWord(s) {
+          const e = entryAt(cur);
+          const nxt = ordered[(ordered.indexOf(e) + s + ordered.length) % ordered.length];
+          dir = nxt.d;
+          cells[nxt.cells.find((k) => !cells[k].el.value) || nxt.cells[0]].el.focus();
+        }
+
+        function select(k) {
+          cur = k;
+          const o = cells[k].es;
+          if (!o[dir]) dir = o.A ? 'A' : 'D';
+          const e = o[dir];
+          document.querySelectorAll('.xw-cell input').forEach((x) => x.classList.remove('word', 'active'));
+          e.cells.forEach((x) => cells[x].el.classList.add('word'));
+          cells[k].el.classList.add('active');
+          document.querySelectorAll('.xw-cell .num').forEach((n) => n.classList.toggle('on-active', n.previousElementSibling === cells[k].el));
+          $('xw-now').innerHTML = `<b>${e.n} ${e.d === 'A' ? 'Across' : 'Down'}</b><span></span>`;
+          $('xw-now').lastChild.textContent = e.k;
+          document.querySelectorAll('.xw-clues li').forEach((l) => l.classList.toggle('on', Number(l.dataset.i) === e.i));
+          if (document.activeElement !== cells[k].el) cells[k].el.focus();
+        }
+
+        ordered.forEach((e) => {
+          const li = document.createElement('li');
+          li.dataset.i = e.i;
+          li.innerHTML = `<span>${e.n}</span><span></span>`;
+          li.lastChild.textContent = e.k;
+          li.addEventListener('click', () => { dir = e.d; select(e.cells.find((k) => !cells[k].el.value) || e.cells[0]); });
+          $(e.d === 'A' ? 'xw-across' : 'xw-down').append(li);
+        });
+
+        const all = () => Object.values(cells);
+        let t0 = null, timer = null, solved = false;
+        const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+        function startTimer() {
+          if (t0 || solved) return;
+          t0 = Date.now();
+          timer = setInterval(() => { $('xw-time').textContent = fmt(Math.floor((Date.now() - t0) / 1000)); }, 1000);
+        }
+
+        function update() {
+          const filled = all().filter((x) => x.el.value).length;
+          $('xw-bar').style.width = `${(filled / all().length) * 100}%`;
+          ENTRIES.forEach((e) => {
+            const right = e.cells.every((k) => cells[k].el.value === cells[k].ch);
+            document.querySelector(`.xw-clues li[data-i="${e.i}"]`).classList.toggle('solved', right);
+          });
+          if (!solved && all().every((x) => x.el.value === x.ch)) win();
+        }
+
+        function win() {
+          solved = true;
+          clearInterval(timer);
+          const secs = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
+          all().forEach((x) => {
+            x.el.classList.remove('bad');
+            x.el.classList.add('ok', 'done');
+            x.el.style.setProperty('--w', `${(x.r + x.c) * 0.03}s`);
+          });
+          $('xw-msg').textContent = 'Solved!';
+          $('xw-final').textContent = fmt(secs);
+          $('xw-solved').hidden = false;
+          $('xw-solved').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        $('xw-check').addEventListener('click', () => {
+          let bad = 0, blank = 0;
+          all().forEach((x) => {
+            const v = x.el.value;
+            x.el.classList.remove('ok', 'bad');
+            if (!v) { blank++; return; }
+            if (v === x.ch) x.el.classList.add('ok'); else { x.el.classList.add('bad'); bad++; }
+          });
+          $('xw-msg').textContent = bad === 0 && blank === 0 ? 'Solved!' : `${bad} wrong · ${blank} empty`;
+        });
+        $('xw-reveal').addEventListener('click', () => {
+          if (!cur) return;
+          entryAt(cur).cells.forEach((k) => { cells[k].el.value = cells[k].ch; cells[k].el.classList.remove('bad'); });
+          update();
+        });
+        $('xw-clear').addEventListener('click', () => {
+          all().forEach((x) => { x.el.value = ''; x.el.classList.remove('ok', 'bad', 'done'); });
+          $('xw-msg').textContent = '';
+          $('xw-solved').hidden = true;
+          solved = false;
+          clearInterval(timer); t0 = null; $('xw-time').textContent = '0:00';
+          update();
+          if (cur) select(cur);
+        });
+
+        update();
+        select('0,3');
+        window.scrollTo(0, 0);
+      })();
+    </script>
+
+    <script src="daily.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="handwrite.js"></script>
   </body>
 </html>

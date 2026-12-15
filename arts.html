@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arts | The Fessy Observer</title>
+    <meta name="description" content="Art, performance, and film from Fessenden students." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="magazine.css" />
+    <script src="settings.js"></script>
+  </head>
+  <body>
+    <div class="bg-lines" aria-hidden="true">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <g class="base">
+          <path d="M-100 170 C 320 110, 760 250, 1700 130" />
+          <path d="M-100 430 C 420 370, 920 520, 1700 390" />
+          <path d="M-100 710 C 360 650, 1020 820, 1700 670" />
+          <path d="M-100 930 C 520 870, 1100 980, 1700 900" />
+          <path d="M260 -100 C 330 300, 420 700, 520 1100" />
+          <path d="M1180 -100 C 1250 320, 1330 700, 1420 1100" />
+        </g>
+        <path class="run ink" pathLength="1000" style="--t: 22s; --d: -3s" d="M-100 170 C 320 110, 760 250, 1700 130" />
+        <path class="run rd" pathLength="1000" style="--t: 17s; --d: -9s" d="M-100 430 C 420 370, 920 520, 1700 390" />
+        <path class="run ink" pathLength="1000" style="--t: 26s; --d: -14s" d="M-100 710 C 360 650, 1020 820, 1700 670" />
+        <path class="run rd" pathLength="1000" style="--t: 20s; --d: -5s" d="M-100 930 C 520 870, 1100 980, 1700 900" />
+        <path class="run ink" pathLength="1000" style="--t: 19s; --d: -11s" d="M260 -100 C 330 300, 420 700, 520 1100" />
+        <path class="run rd" pathLength="1000" style="--t: 24s; --d: -2s" d="M1180 -100 C 1250 320, 1330 700, 1420 1100" />
+      </svg>
+    </div>
+
+    <div class="topbar">
+      <div class="paper-price-row mono">
+        <span data-daily="date"></span>
+        <span class="sep hide-sm" aria-hidden="true"></span>
+        <span class="hide-sm">$0.00 / €0.00 / £0.00</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="The Fessy Observer, home">
+          <span class="shield" aria-hidden="true"></span>
+          <span class="wordmark"><i>The</i> Fessy Observer</span>
+        </a>
+        <nav class="mono" aria-label="Sections">
+          <a href="index.html">Home</a>
+          <a href="creative-writing.html">Creative Writing</a>
+          <a href="campus.html">Campus</a>
+          <a href="interviews.html">Interviews</a>
+          <a href="lunch.html">Lunch</a>
+          <a href="sports.html">Sports</a>
+          <a href="games.html">Games</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="page-hero">
+          <span class="eyebrow mono">Section · Arts</span>
+          <h1>Arts</h1>
+          <p class="lede">Students are turning galleries, stages, and hallways into spaces for experimentation, color, and performance.</p>
+          <div class="byline mono"><span data-daily="date"></span><span>Vol. 1</span></div>
+        </section>
+
+        <div class="section-head">
+          <h2>Gallery</h2>
+          <span class="mono red">This week</span>
+        </div>
+        <section class="row">
+          <article class="story"><span class="thumb" aria-hidden="true"></span><span class="mono"><span class="num">01</span>Visual Art</span><h3>Mural wall</h3><p>An abstract series of layered portraits and school symbols now transforms the courtyard into an open-air studio.</p></article>
+          <article class="story"><span class="thumb" aria-hidden="true"></span><span class="mono"><span class="num">02</span>Performance</span><h3>Stage lights</h3><p>Performers are using movement, shadows, and rhythm to shape a bold collaborative showcase.</p></article>
+          <article class="story"><span class="thumb" aria-hidden="true"></span><span class="mono"><span class="num">03</span>Film</span><h3>Student film</h3><p>Short documentaries from the photography club reveal student life through intimate, cinematic frames.</p></article>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap mono">
+        <span>The Fessy Observer · Made by students, for the school.</span>
+        <em>carpe alius diem</em>
+        <p class="copyright">© 2026 The Fessy Observer. All rights reserved. <span aria-hidden="true">·</span> <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+    <script src="daily.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="handwrite.js"></script>
+  </body>
+</html>

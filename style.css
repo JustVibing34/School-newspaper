@@ -432,6 +432,59 @@ body {
   text-transform: uppercase;
 }
 
+/* Quote + Logic Question of the Day (filled in by daily.js) */
+.daily-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 46px;
+}
+
+.daily-card {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  padding: 20px 22px;
+}
+
+.daily-quote-text {
+  margin: 0;
+  font-family: "Libre Baskerville", serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.daily-quote-author {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
+.daily-logic-no {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+.daily-logic-text {
+  margin: 8px 0 0;
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .daily-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .stories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
