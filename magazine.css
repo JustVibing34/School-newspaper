@@ -849,3 +849,39 @@ main { flex: 1 0 auto; }
 .lunch-foods li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--line); }
 .lunch-food { font: 600 1.25rem/1.2 "Cormorant Garamond", serif; }
 .lunch-cal { flex: none; font-size: 0.7rem; color: var(--soft); }
+
+/* School-day bulletin — uses the same type, color and rule system as the newspaper. */
+.school-day { margin: 0 0 64px; }
+.sd-section { padding: 18px 0 26px; border-bottom: 1px solid var(--line); min-width:0; }
+.sd-subhead { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px 16px; margin: 8px 0 14px; }
+.sd-subhead h3 { font:700 1.8rem/1.1 "Cormorant Garamond",Georgia,serif; margin:0; }
+.sd-meals,.sd-sports { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.sd-duo { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:32px; }
+.sd-meal { min-width:0; }
+.sd-meal .sd-subhead h3 { font-size:1.6rem; }
+.sd-station { margin:12px 0; }
+.sd-station h4 { margin:12px 0 5px; color:var(--red); overflow-wrap:anywhere; }
+.sd-station .lunch-foods { margin:0; }
+.sd-source { display:inline-block; margin-top:14px; overflow-wrap:anywhere; }
+.sd-note { color:var(--muted); font-size:.8rem; margin:10px 0 0 !important; }
+.sd-event-list { list-style:none; padding:0; margin:12px 0; }
+.sd-event-list li { display:grid; grid-template-columns:6em minmax(0,1fr); gap:12px; padding:10px 0; border-bottom:1px solid var(--line); line-height:1.4; overflow-wrap:anywhere; }
+.sd-event-list time { color:var(--red); padding-top:.25rem; }
+.sd-event-list small { display:block; color:var(--muted); margin-top:4px; font-size:.78rem; }
+.sd-temperature { font-size:3rem !important; line-height:1 !important; }
+.sd-retry,.sd-personal select { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); padding:10px 12px; cursor:pointer; }
+.sd-retry:focus-visible,.sd-personal select:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.sd-personal { margin:18px 0; }
+.sd-personal[hidden] { display:none; }
+.sd-personal select { max-width:100%; margin:8px; }
+.sd-personal h2 { margin-top:0; }
+.xw-layout { grid-template-columns:minmax(0,auto) minmax(0,1fr) !important; }
+.xw-layout > *, .xw-board, .xw-scroll { min-width:0; max-width:100%; }
+.xw-scroll { overscroll-behavior-inline:contain; }
+.photo-fallback { background:var(--card); display:grid; place-items:center; text-align:center; color:var(--muted); padding:20px; }
+.photo-fallback .mono { line-height:1.7; }
+@media(max-width:560px) { main { overflow-x:clip; } }
+@media(max-width:960px) { .paper-price-row .hide-sm { display:none; } .paper-price-row { flex-wrap:wrap; } }
+@media(max-width:1120px) { .xw-layout { grid-template-columns:minmax(0,1fr) !important; } }
+@media(max-width:760px) { .sd-meals,.sd-sports,.sd-duo { grid-template-columns:minmax(0,1fr); gap:16px; } .school-day { margin-bottom:40px; } }
+@media(max-width:400px) { .pencil-title .pl { max-width:100%; white-space:normal; overflow-wrap:anywhere; } .memorial-banner p { white-space:normal;text-align:center; } .memorial-actions .flowers { flex-basis:auto; } .xw-board { padding:16px !important; } }
