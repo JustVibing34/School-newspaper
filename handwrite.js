@@ -1,6 +1,7 @@
 // Makes the small section labels "write themselves" in cursive when they scroll into view.
 (function () {
-  const labels = document.querySelectorAll('.eyebrow, .mono.red, .quote-band > .mono');
+  // Functional dashboard labels and live dates must remain readable immediately.
+  const labels = [...document.querySelectorAll('.eyebrow, .mono.red, .quote-band > .mono')].filter(label => !label.closest('.school-day') && label.id !== 'lunch-menu-link' && !label.matches('a[href^="https://www.fessenden.org/athletics/"]'));
   if (!labels.length) return;
 
   labels.forEach((label) => {
