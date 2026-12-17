@@ -40,9 +40,24 @@ The Fessy Observer is a school newspaper-inspired website with:
 
 ## 🌐 URL
 
+**Planned primary domain:** [https://fessyobserver.com](https://fessyobserver.com)
+
+**Existing Netlify address:** [https://fessyobserverofficial.netlify.app](https://fessyobserverofficial.netlify.app) (keep available until the custom domain is verified).
+
+### Custom-domain launch checklist
+
+1. Connect this repository to the existing Netlify project using the `main` branch and publish the repository root (`.`).
+2. In Netlify domain management, add `fessyobserver.com` and set it as the primary domain.
+3. For standard Netlify networking with external Cloudflare DNS, use DNS-only records: `A @ → 75.2.60.5` and `CNAME www → fessyobserverofficial.netlify.app`. Confirm the exact targets shown in Netlify before changing conflicting records. Keep mail-related DNS records intact.
+4. Wait for DNS verification and HTTPS provisioning. Test the root domain, the `www` redirect, and the lunch menu proxy.
+5. If Firebase Google sign-in is used, authorize `fessyobserver.com` in Firebase Authentication and supply the intended Firebase web configuration at deploy time (`firebase-config.js` is not currently in this repository). Verify sign-in and Desmond’s Garden.
+6. Only after the custom domain works over HTTPS, add this host-specific redirect to `_redirects`, before the existing FLIK proxy rule, to move the old Netlify hostname to the primary domain:
+
 ```text
-fessyobserverofficial.netlify.app
+https://fessyobserverofficial.netlify.app/* https://fessyobserver.com/:splat 301!
 ```
+
+The repository cannot register the custom domain or provision its TLS certificate on its own. Do not enable the old-host redirect before the custom domain is live.
 
 ## 📝 License
 
