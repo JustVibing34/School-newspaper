@@ -1,6 +1,15 @@
 // Site settings (theme, text size, effects, account) and the Privacy Policy agreement.
 // Load this in <head> on every page so saved preferences apply before the page paints.
 (() => {
+  // Set the site-wide favicon before the page is painted.
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/svg+xml';
+    favicon.href = '/favicon.svg';
+    document.head.appendChild(favicon);
+  }
+
   // Change POLICY_VERSION whenever the policy text changes: everyone is asked to agree again.
   const POLICY_VERSION = '2026-12-14';
   const POLICY_DATE = 'December 14, 2026';
