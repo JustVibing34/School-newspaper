@@ -1,2 +1,5 @@
+# Enable only after fessyobserver.com is connected and HTTPS is verified.
+https://fessyobserverofficial.netlify.app/*  https://fessyobserver.com/:splat  301!
+
 # Proxy the FLIK dining menu API so lunch.html can read it (FLIK blocks direct browser requests from other sites).
 /flik-api/*  https://fessenden.api.flikisdining.com/menu/api/:splat  200
