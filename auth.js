@@ -32,6 +32,7 @@
     if (!configured) return unavailable('Google sign-in isn’t set up yet (see README).');
     if (location.protocol === 'file:') return unavailable('Open the site from its web address (not as a file) to sign in.');
 
+    try {
     const [{ initializeApp }, authSdk] = await Promise.all([
       import(`${SDK}/firebase-app.js`),
       import(`${SDK}/firebase-auth.js`),
@@ -64,6 +65,10 @@
       FessyAuth.user = u;
       publish();
     });
+    } catch (err) {
+      unavailable('Google sign-in is temporarily unavailable. Please try again later.');
+      console.warn('Sign-in initialization failed', err);
+    }
   }
 
   // Sign-in button in the masthead; once signed in it becomes an avatar chip with a small account menu.
