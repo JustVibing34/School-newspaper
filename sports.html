@@ -69,15 +69,10 @@
           <div class="byline mono"><span data-daily="date"></span><span>Vol. 1</span></div>
         </section>
 
-        <div class="section-head">
-          <h2>Scoreboard</h2>
-          <span class="mono red">This week</span>
-        </div>
-        <section class="row">
-          <article class="story"><span class="mono"><span class="num">01</span>Soccer</span><h3>Varsity boys 3–1</h3><p>Fessy edged the rival school after a second-half surge that shifted the momentum in the final 20 minutes.</p></article>
-          <article class="story"><span class="mono"><span class="num">02</span>Volleyball</span><h3>Girls win set 2</h3><p>Strong serves and a disciplined back row kept the team ahead through a tense, high-energy match.</p></article>
-          <article class="story"><span class="mono"><span class="num">03</span>Track</span><h3>Relay team shines</h3><p>Fresh legs and clean exchanges powered a standout performance in the final relay event of the week.</p></article>
-        </section>
+        <div class="section-head"><h2>Upcoming varsity fixtures</h2><a class="mono red" href="https://www.fessenden.org/athletics/calendar" target="_blank" rel="noopener noreferrer">Official schedule →</a></div>
+        <section class="sd-section"><div data-sports-events data-limit="20"></div><p class="sd-note">Calendar snapshot: Dec. 17, 2026. Check the official schedule for updates and results.</p></section>
+        <div class="section-head"><h2>Sports offered</h2><a class="mono red" href="https://www.fessenden.org/athletics/athletic-offerings" target="_blank" rel="noopener noreferrer">Official offerings →</a></div>
+        <section class="row sd-sports" data-sport-offerings></section>
       </div>
     </main>
 
@@ -92,6 +87,8 @@
     <script src="daily.js"></script>
     <script src="firebase-config.js"></script>
     <script src="auth.js"></script>
+    <script src="school-events.js"></script>
+    <script src="school-day.js"></script>
     <script src="handwrite.js"></script>
   </body>
 </html>
