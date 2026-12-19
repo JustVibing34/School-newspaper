@@ -100,7 +100,7 @@
           <span class="eyebrow mono">Legal · Privacy</span>
           <h1>Privacy Policy</h1>
           <p class="lede">What information The Fessy Observer uses, why we use it, who can see it, how long we keep it, and every choice you have about it, explained in full.</p>
-          <div class="policy-meta mono"><span>Effective December 14, 2026</span><span>Last updated December 14, 2026</span><span>© 2026 The Fessy Observer</span></div>
+          <div class="policy-meta mono"><span>Effective December 14, 2026</span><span>Last updated December 19, 2026</span><span>© 2026 The Fessy Observer</span></div>
         </section>
 
         <div class="policy">
@@ -341,8 +341,8 @@
               <p>So that the same person does not accidentally send many flowers by pressing the button repeatedly, your browser saves a small note that you have already sent a flower from this device. If the shared count cannot be reached, your browser keeps its own local count instead. These notes stay on your device.</p>
 
               <h3>7.6 When you play games, puzzles and creative writing activities</h3>
-              <p>The crossword, the fill-in-the-missing-words story and other games and activities run inside your browser. The words, letters and answers you type are used on your device to check your answers and show your results. They are not sent to us or stored in our database. When you leave or reload the page, your answers are generally cleared.</p>
-              <p>Our database rules also allow for game leaderboards, where signed-in players could appear on a public list of high scores. If and when leaderboards are offered for a game, a leaderboard entry would contain your name as shown on your Google account, a link to your profile photo, your best score for that game and the time it was last updated, stored under your unique account ID. Leaderboards would be public. Only you could create or raise your own score, and scores could only go up, never be changed to someone else’s name. We will clearly label any game that has a leaderboard, and this policy will apply to it.</p>
+              <p>Practice runs in your browser. The original games and daily puzzles can save progress in local storage on this device. Other people using the same browser may see saved progress. Clear site data to remove it.</p>
+              <p>Ranked play is optional. If you choose Play ranked, a Netlify function checks your sign-in with Google Firebase and records the start time. It checks submitted solutions, including accepted guesses or a completed grid, and calculates your result. Netlify Blobs stores a game-specific daily code derived from your account ID and your start time or result. The leaderboard does not store your words, grid, name, email or photo. Signed-in readers can see the top ten aliases, scores and times, and their own rank.</p>
 
               <h3>7.7 When you change your settings</h3>
               <p>The Settings menu lets you choose a theme (light, dark or automatic), a text size (small, medium, large or extra large), whether animations and effects are on, and whether the moving background lines are on. Your choices are saved in your browser storage so that every page looks the way you like. They are not sent to us and are not linked to your account. If you use another device, you will need to choose your settings there too. See <a href="#settings">Section 22</a>.</p>
@@ -382,7 +382,7 @@
               <p>Your Google sign-in information is used to create your account the first time you sign in, to recognise you when you come back, to keep you signed in as you move from page to page, and to sign you out when you ask. The sign-in button at the top of every page and the Account part of the Settings menu use your name and profile photo to show you that you are signed in, for example by saying “Hi, Alex” next to your picture. Your email address is shown only to you, in the account menu, so that you can check which Google account you used.</p>
 
               <h3>8.4 To show your name next to things you post</h3>
-              <p>When you plant a flower in Desmond’s Garden, your display name (first name and last initial) appears with your flower and message, so that readers know who left it. If leaderboards are offered, your name and profile photo would appear next to your score.</p>
+              <p>When you plant a flower in Desmond’s Garden, your display name (first name and last initial) appears with your flower and message, so that readers know who left it.</p>
 
               <h3>8.5 To let you manage your posts</h3>
               <p>Your unique account ID is stored with anything you post so that the website and the database can tell which posts are yours. This is how you, and only you, can remove a flower you planted.</p>
@@ -423,7 +423,7 @@
               <p>We do not sell personal information, and we do not give it to anyone for their own marketing or advertising. Information is shared only in the limited situations described here.</p>
 
               <h3>10.1 With everyone who visits the site, when you post publicly</h3>
-              <p>When you plant a flower in Desmond’s Garden, your message, display name, flower choice and the date are shown to everyone who visits the garden. This is the purpose of the garden: to let our community share their memories with one another. If leaderboards are offered, your name, profile photo and score would also be public. Public content is described fully in <a href="#public">Section 13</a>.</p>
+              <p>When you plant a flower in Desmond’s Garden, your message, display name, flower choice and the date are shown to everyone who visits the garden. This is the purpose of the garden: to let our community share their memories with one another.</p>
 
               <h3>10.2 With the service providers that run the website</h3>
               <p>A website needs computers to run on. Like almost every website, we use outside companies to provide those computers and some of the code. These companies receive information only because it is needed to provide their service to us, and they handle it under their own privacy terms. They are:</p>
@@ -465,7 +465,7 @@
               <p><b>How the code is loaded:</b> The Firebase code that runs on our pages is downloaded from Google’s servers (at an address beginning with <code>www.gstatic.com</code>) only on pages that need it. Downloading it means Google receives the usual technical information about the request.</p>
 
               <h3>11.3 Google Cloud Firestore (database)</h3>
-              <p><b>What it does:</b> Firestore stores shared information so that everyone visiting the site sees the same thing: the total number of flowers sent to Desmond’s memorial, the flowers and messages in Desmond’s Garden, and, if offered, game leaderboards.</p>
+              <p><b>What it does:</b> Firestore stores shared information so that everyone visiting the site sees the same thing: the total number of flowers sent to Desmond’s memorial and the flowers and messages in Desmond’s Garden.</p>
               <p><b>What it receives:</b> The information you post, as described in <a href="#collect">Sections 7.4 to 7.6</a>, plus technical information about each request. Whenever you view the garden, your browser asks Firestore for the latest messages, and Firestore receives your IP address and browser details in order to send them.</p>
               <p><b>How it is protected:</b> Every request to our database is checked against security rules that we write and publish with the website’s code. The rules decide who can read and change each kind of information. For example, anyone can read garden messages, but only a signed-in visitor can add one, only under their own account, and only the person who planted a flower can remove it. See <a href="#security">Section 16</a>.</p>
 
@@ -523,12 +523,12 @@
             <section id="public">
               <h2><span class="n">Section 13</span>Public content</h2>
               <p>Some features of The Fessy Observer are designed for sharing with the whole community. Before you post, it is important to understand what “public” means.</p>
-              <div class="policy-callout"><p><b>Public means public.</b> Anything you post in Desmond’s Garden, or on a leaderboard if offered, can be seen by anyone who visits the website, including people outside our school. Please think before you post, and never include private information about yourself or anyone else.</p></div>
+              <div class="policy-callout"><p><b>Public means public.</b> Anything you post in Desmond’s Garden can be seen by anyone who visits the website, including people outside our school. Please think before you post, and never include private information about yourself or anyone else.</p></div>
 
               <h3>13.1 What is public</h3>
               <ul>
                 <li><b>Garden flowers:</b> your message, your display name (first name and last initial), your flower and colour, where it is planted and the date.</li>
-                <li><b>Leaderboards, if offered:</b> your name as shown on your Google account, your profile photo and your score.</li>
+
                 <li><b>The flower count:</b> the total number of flowers sent to Desmond’s memorial. This does not identify anyone.</li>
               </ul>
 
@@ -603,7 +603,7 @@
                     <tr><td>Sign-in record in your browser</td><td>Until you sign out, or clear your browser’s site data.</td></tr>
                     <tr><td>Your account in Firebase Authentication (name, email, photo link, account ID)</td><td>Until it is deleted at your request or your parent’s or guardian’s request, or during a periodic clean-up of accounts that have not been used for a long time.</td></tr>
                     <tr><td>Garden flowers and messages</td><td>Until you remove them, or until they are removed by the editors, for example for breaking our guidelines or during the yearly review described below.</td></tr>
-                    <tr><td>Leaderboard entries, if offered</td><td>Until you ask for them to be removed, or the leaderboard is reset or closed.</td></tr>
+                    <tr><td>Ranked starts and results</td><td>Standings reset daily. Stored records remain until removed by the team or on request.</td></tr>
                     <tr><td>The flower count</td><td>Indefinitely, as part of the memorial. It does not identify anyone.</td></tr>
                     <tr><td>Technical logs kept by service providers</td><td>For the periods set by each provider, which are typically limited and used for operating and securing their services.</td></tr>
                     <tr><td>Messages you send us and privacy requests</td><td>As long as needed to respond and to keep a simple record that the request was handled.</td></tr>
@@ -635,7 +635,7 @@
                 <li>Nobody can change or remove someone else’s flower.</li>
                 <li>Garden messages must be between 1 and 240 characters and names no longer than 60 characters, and only the expected kinds of information can be saved.</li>
                 <li>The memorial flower count can only go up by one at a time and cannot be reset or set to any other number by visitors.</li>
-                <li>Leaderboard scores, if offered, can only be written by the player they belong to, can only go up, and must be within a sensible range.</li>
+                <li>Signed-in readers can submit one ranked result per daily game. The server checks the solution and measures elapsed time.</li>
               </ul>
               <h3>16.4 Limited access</h3>
               <p>Only a small number of student editors and faculty advisors can access our Firebase project, using their own accounts. We review access at least once a school year and remove it when people no longer need it.</p>
@@ -818,6 +818,7 @@
               <p>If you would like to see an earlier version of this policy, please ask us. We keep a record of changes along with the website’s code.</p>
               <h3>25.4 Version history</h3>
               <ul>
+                <li><b>December 19, 2026:</b> Added optional daily ranked play, saved progress and alias-based standings.</li>
                 <li><b>December 14, 2026:</b> Section 27 (Copyright) updated: The Fessy Observer no longer claims copyright in content first published on or after October 6, 2026.</li>
                 <li><b>December 14, 2026:</b> First full version of the Privacy Policy, published alongside the Settings menu, the first-visit agreement prompt and the agreement checkbox for creating an account.</li>
               </ul>
@@ -846,7 +847,7 @@
               <p>Your email address is never shown on the website. Other visitors, including teachers and classmates, cannot see it. It is visible only to you, in your account menu, and to the small number of editors and faculty advisors who can access our account list, who look at it only when necessary, such as to carry out a deletion request or deal with a serious concern.</p>
 
               <h3>Can other people see my profile photo?</h3>
-              <p>Not in Desmond’s Garden: garden flowers show only your first name and last initial. Your photo appears at the top of the page, but only on your own screen, to show that you are signed in. If game leaderboards are offered, your profile photo would appear next to your score, and we will make that clear on any game that has one.</p>
+              <p>Not in Desmond’s Garden: garden flowers show only your first name and last initial. Your photo appears at the top of the page, but only on your own screen, to show that you are signed in.</p>
 
               <h3>Why does my garden flower show only my first name and last initial?</h3>
               <p>To protect your privacy. Your first name and last initial are usually enough for people in our community to know who left a message, without putting your full name on a public website.</p>
@@ -861,7 +862,7 @@
               <p>No. Sending a flower adds one to a shared total. It does not require signing in and does not record your name or account. Your browser remembers that you have sent a flower from that device, but that note stays on your device.</p>
 
               <h3>Do you save my crossword or creative writing answers?</h3>
-              <p>No. Your answers are checked in your own browser and are not sent to us or saved in our database.</p>
+              <p>Practice answers stay in your browser. For ranked games, the server checks submitted solutions and saves the result. See Section 7.6.</p>
 
               <h3>Do you track which articles I read?</h3>
               <p>No. We do not use analytics or tracking tools, and we do not keep a record of which pages individual readers visit. Our hosting provider receives the technical information needed to deliver each page, as every web host does, but we do not use it to follow what you read.</p>
@@ -1075,10 +1076,10 @@
               <ul>
                 <li><code>tributes/desmond</code>: a single document with one field, <code>flowers</code>, the total count of flowers sent.</li>
                 <li><code>tributes/desmond/garden</code>: one document per planted flower, with the fields <code>uid</code> (account ID), <code>name</code> (first name and last initial), <code>message</code>, <code>flower</code>, <code>color</code>, <code>x</code> (position) and <code>createdAt</code> (time).</li>
-                <li><code>leaderboards/{game}/scores/{uid}</code>: reserved for game leaderboards, if offered, with the fields <code>name</code>, <code>photo</code>, <code>score</code> and <code>updatedAt</code>.</li>
+                <li>Daily games use separate Netlify storage. The leaderboard returns daily aliases and scores to signed-in players only.</li>
               </ul>
               <h3>D.4 The security rules</h3>
-              <p>The rules, kept in a file called <code>firestore.rules</code>, allow anyone to read the flower count, garden flowers and leaderboards, because they are public. They allow writes only in the narrow ways described in <a href="#security">Section 16.3</a>: for example, a garden flower can be created only if the request comes from a signed-in user, the <code>uid</code> matches that user, the message is between 1 and 240 characters, the flower and colour are from the allowed lists, the position is between 0 and 1, and the time is the server’s own time. A flower can be deleted only by the user whose <code>uid</code> it carries.</p>
+              <p>The rules, kept in a file called <code>firestore.rules</code>, allow anyone to read the flower count and garden flowers, because they are public. They allow writes only in the narrow ways described in <a href="#security">Section 16.3</a>: for example, a garden flower can be created only if the request comes from a signed-in user, the <code>uid</code> matches that user, the message is between 1 and 240 characters, the flower and colour are from the allowed lists, the position is between 0 and 1, and the time is the server’s own time. A flower can be deleted only by the user whose <code>uid</code> it carries.</p>
               <h3>D.5 Agreement records</h3>
               <p>Agreement records are saved as small JSON objects, such as <code>{"version":"2026-12-14","at":"2026-12-14T15:04:05.000Z"}</code>. The website compares the saved version with the current policy version; if they differ, it asks you to agree again. That is how a policy change triggers a new prompt.</p>
               <h3>D.6 See for yourself</h3>
@@ -1182,7 +1183,7 @@
 
             <div class="policy-copyright">
               <p><b>The Fessy Observer Privacy Policy</b></p>
-              <p class="mono">Effective December 14, 2026 · Last updated December 14, 2026</p>
+              <p class="mono">Effective December 14, 2026 · Last updated December 19, 2026</p>
               <p class="mono">© 2026 The Fessy Observer. All rights reserved for content first published before October 6, 2026. No copyright is claimed in content first published on or after October 6, 2026 (<a href="#copyright-none">Section 27.1A</a>).</p>
             </div>
           </article>
