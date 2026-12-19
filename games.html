@@ -61,14 +61,35 @@
     </header>
 
     <main>
+      <section id="contest" aria-label="Daily games">
+        <div class="wrap">
+          <div class="section-head"><h2>Daily games</h2><span class="mono red" id="date-label"></span></div>
+          <div id="daily-actions">
+            <strong id="daily-title"></strong>
+            <button id="ranked" type="button" hidden>Play ranked</button>
+            <button id="practice" type="button" hidden>Back to practice</button>
+            <button id="retry-score" type="button" hidden>Retry</button>
+            <a href="games/puzzles.html">Original games</a>
+          </div>
+          <p id="rank-info"></p>
+          <p role="status" id="rank-status"></p>
+          <details id="standings" hidden><summary>Today's leaderboard</summary><ol></ol></details>
+        </div>
+        <iframe id="puzzles" title="Fessenden Observer games"></iframe>
+      </section>
+      <style>
+        #contest {padding:20px 0;font:16px/1.5 Arial,Helvetica,sans-serif}
+        #contest .section-head {flex-wrap:wrap;gap:8px}
+        #daily-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+        #contest button {font:700 15px Arial;padding:10px 14px;border:0;border-radius:9px;background:#a51d2d;color:white;cursor:pointer}
+        #contest button:disabled {opacity:.65}
+        #contest a {text-decoration:underline}
+        #contest summary {cursor:pointer;font-weight:700}
+        #contest ol {padding-left:2em;font-variant-numeric:tabular-nums}
+        #contest p {margin:8px 0}
+        #puzzles {display:block;width:100%;border:0;margin-top:16px;height:780px}
+      </style>
       <div class="wrap">
-        <section class="page-hero">
-          <span class="eyebrow mono">Section · Games</span>
-          <h1>Games &amp; Puzzles</h1>
-          <p class="lede">Challenge yourself with quick campus trivia, wordplay, and mini-game favorites from the student community.</p>
-          <div class="byline mono"><span data-daily="date"></span><span>Vol. 1</span></div>
-        </section>
-
         <div class="section-head">
           <h2>Featured Puzzle</h2>
           <span class="mono red">New</span>
@@ -114,6 +135,7 @@
     <script src="daily.js"></script>
     <script src="firebase-config.js"></script>
     <script src="auth.js"></script>
+    <script src="daily-games.js"></script>
     <script src="handwrite.js"></script>
   </body>
 </html>
