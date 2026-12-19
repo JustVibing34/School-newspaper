@@ -34,3 +34,88 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify every page and interactive school bulletin
         run: python .github/scripts/verify-site.py dist
+
+  publish:
+    name: Existing Netlify project
+    needs: verify
+    if: >-
+      github.repository == 'JustVibing34/School-newspaper' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: fessyobserver-production
+      cancel-in-progress: false
+    steps:
+      - name: Check whether the owner has enabled publishing
+        id: access
+        env:
+          TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          if [[ -z "$TOKEN" ]]; then
+            echo "::notice::Publishing inactive. Add NETLIFY_AUTH_TOKEN to the production environment, then run Site verification on main."
+            echo "### No deployment — Netlify authorization missing" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.access.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.access.outputs.ready == 'true'
+        with:
+          node-version: 22
+      - name: Prepare the verified commit and ranking function
+        if: steps.access.outputs.ready == 'true'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          sh .github/scripts/build-site.sh
+          test -s dist/_redirects && test -s games/banks.json && test -s netlify/functions/rank.mjs || exit 1
+          echo "$GITHUB_SHA" > dist/observer-release.txt
+          npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund netlify-cli@27.31.0
+      - name: Reject stale runs before publishing
+        if: steps.access.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          test "$latest" = "$GITHUB_SHA"
+      - name: Publish only to fessyobserverofficial
+        if: steps.access.outputs.ready == 'true'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          site_id=$(curl -fsS --max-time 30 --retry 2 \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            https://api.netlify.com/api/v1/sites/fessyobserverofficial.netlify.app |
+            jq -er 'select(.name == "fessyobserverofficial" and .custom_domain == "fessyobserver.com") | .id | select(test("^[a-fA-F0-9-]{36}$"))')
+          test -n "$site_id"
+          "$RUNNER_TEMP/cli/node_modules/.bin/netlify" deploy \
+            --site "$site_id" --prod --no-build --dir dist --functions netlify/functions \
+            --message "Verified main $GITHUB_SHA"
+      - name: Confirm the live version, games, private ranking endpoint and redirects
+        if: steps.access.outputs.ready == 'true'
+        run: |
+          base=https://fessyobserver.com
+          check_live() {
+            local host redirect
+            [[ "$(curl -fsS --max-time 10 "$base/observer-release.txt?v=$GITHUB_SHA")" == "$GITHUB_SHA" ]] || return 1
+            curl -fsS --max-time 10 "$base/games" | grep -F 'daily-games.js' >/dev/null || return 1
+            [[ "$(curl -sS --max-time 10 -X POST -o /dev/null -w '%{http_code}' "$base/.netlify/functions/rank")" == 401 ]] || return 1
+            for host in www.fessyobserver.com fessyobserverofficial.netlify.app; do
+              redirect=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code} %{redirect_url}' "https://$host/games?verify=1") || return 1
+              [[ "$redirect" == "301 $base/games?verify=1" ]] || return 1
+            done
+          }
+          for attempt in {1..12}; do
+            if check_live; then
+              echo "Verified $GITHUB_SHA on $base" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Deployment submitted but production verification failed. Check the existing project's deploy log."
+          exit 1
