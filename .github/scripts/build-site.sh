@@ -10,4 +10,5 @@ rm -rf dist
 mkdir -p dist
 cp ./*.html ./*.css ./*.js favicon.svg _redirects dist/
 if [ -d images ]; then cp -R images dist/images; fi
+node games/build.mjs
 echo "Built $(find dist -type f | wc -l | tr -d ' ') static files."

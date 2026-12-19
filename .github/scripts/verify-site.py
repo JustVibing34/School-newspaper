@@ -120,7 +120,7 @@ def make_context(browser, width, height, theme, consent=True):
     context = browser.new_context(viewport={"width": width, "height": height},
                                   reduced_motion="reduce", timezone_id="America/Los_Angeles")
     context.add_init_script(f'try{{localStorage.setItem("fessy-settings", JSON.stringify({{theme:"{theme}",effects:false}}));' +
-                             ('localStorage.setItem("fessy-privacy-consent",JSON.stringify({version:"2026-12-14"}));' if consent else '') + '}catch(e){}')
+                             ('localStorage.setItem("fessy-privacy-consent",JSON.stringify({version:"2026-12-19"}));' if consent else '') + '}catch(e){}')
     context.route("**/*", route)
     return context
 
@@ -224,7 +224,84 @@ def verify_interactions():
         browser.close()
     print("PASS policy consent, failed feeds, empty menu, retries, midnight rollover, theme change, mocked login consent, personalization and sign-out.", flush=True)
 
+def verify_games():
+    MODE.update(mode="good", auth=False)
+    import json
+    banks = json.loads(Path("games/banks.json").read_text())["data"]
+    with sync_playwright() as p:
+        browser = launch(p)
+        ctx = make_context(browser, 390, 844, "light")
+        page = ctx.new_page()
+        page.clock.set_fixed_time(FIXED_DATE)
+        errors, calls = [], []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        def rank(route):
+            body = route.request.post_data_json
+            calls.append(body)
+            assert route.request.headers["authorization"] == "Bearer fixture"
+            route.fulfill(json={"position": int(body["action"] == "finish"), "leaders": [], "started": False})
+        page.route("**/.netlify/functions/rank", rank)
+        page.goto(ORIGIN+"games.html")
+        frame = page.frame_locator("#puzzles")
+        frame.locator("h1").wait_for()
+        assert page.locator("#ranked").is_hidden() and not calls
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width, "height":844})
+            for game in ("spelling-bee","sudoku","crossword","fessy-chess","where-at-fessy","wordle"):
+                selector = f'[data-game="{game}"]'
+                frame.locator(selector).evaluate("a=>a.click()")
+                frame.locator(selector+"[aria-current]").wait_for()
+                assert frame.locator("body").evaluate("b=>b.scrollWidth<=innerWidth+1"), (game,width)
+        page.evaluate("""()=>{FessyAuth.user={uid:'fixture',getIdToken:async()=>'fixture'};
+            dispatchEvent(new Event('fessy-auth'))}""")
+        for game in ("wordle","spelling-bee","sudoku","crossword"):
+            frame.locator(f'[data-game="{game}"]').evaluate("a=>a.click()")
+            frame.locator(f'[data-game="{game}"][aria-current]').wait_for()
+            practice = frame.locator("#puzzle-number").inner_text()
+            page.locator("#ranked").click()
+            page.locator("#practice").wait_for()
+            index = page.evaluate("dailyGames.index",game)
+            assert frame.locator("#puzzle-number").inner_text() != practice
+            assert frame.locator("#reset").is_hidden()
+            frame.locator("h1").click()
+            if game == "wordle":
+                words = [banks[game]["answers"][index]]
+            elif game == "spelling-bee":
+                words = banks[game][index]["words"][:5]
+            else:
+                example = banks[game][index]
+                solution = example["solution"] if game=="sudoku" else "".join(example["rows"])
+                frame.locator("body").evaluate("""(body, solution) => {
+                  for (const [i,key] of [...solution].entries()) {
+                    const cell = document.querySelector('[data-cell="'+i+'"]');
+                    if(!cell || cell.classList.contains('given')) continue;
+                    cell.click();
+                    body.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}));
+                  }
+                }""",solution)
+                words = []
+            for word in words:
+                page.keyboard.type(word)
+                page.keyboard.press("Enter")
+            page.get_by_text("Your rank today is #1.", exact=True).wait_for(timeout=6000)
+            assert calls[-1]["game"] == game and calls[-1]["action"] == "finish"
+            result = calls[-1]["result"]
+            if words:
+                assert result["words"] == words
+                if game=="spelling-bee": assert result["attempts"] == 5
+            else:
+                assert result["grid"] == solution
+            print("PASS ranked", game, flush=True)
+            page.locator("#practice").click()
+            page.locator("#practice").wait_for(state="hidden")
+        page.evaluate("()=>{FessyAuth.user=null;dispatchEvent(new Event('fessy-auth'))}")
+        page.locator("#standings").wait_for(state="hidden")
+        assert not errors, errors
+        browser.close()
+        print("PASS 24 game layouts, guest isolation, four ranked games and sign-out with fixture API.",flush=True)
+
 if __name__ == "__main__":
     static_checks()
     verify_matrix()
     verify_interactions()
+    verify_games()
