@@ -20,7 +20,7 @@ writeFileSync('games/banks.json', JSON.stringify({key, data}));
 // Only the integrated copy has daily hooks. Preserve all template markup and CSS.
 const integrated = source
   .replace('const memoryStores=', `
-const daily = parent !== window && parent.dailyGames;
+const daily = parent === window ? null : parent.dailyGames;
 const memoryStores=`)
   .replaceAll(/const KEY=('[^']+'\+GAME);/g, 'const KEY=$1+(daily?.key(GAME)||"");')
   .replaceAll(';openPuzzle(index)}\n', ';openPuzzle(daily?.index(GAME) ?? index)}\n')
