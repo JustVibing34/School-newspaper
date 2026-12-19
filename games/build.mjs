@@ -24,6 +24,15 @@ const daily = parent !== window && parent.dailyGames;
 const memoryStores=`)
   .replaceAll(/const KEY=('[^']+'\+GAME);/g, 'const KEY=$1+(daily?.key(GAME)||"");')
   .replaceAll(';openPuzzle(index)}\n', ';openPuzzle(daily?.index(GAME) ?? index)}\n')
+  .replaceAll('function openPuzzle(n){index=', 'function openPuzzle(n){if(daily)n=daily.practiceIndex(GAME,n,index);index=')
+  .replaceAll("$('#prev').disabled=index===0;$('#next').disabled=index===99;",`
+    const excluded=daily?.excluded(GAME);
+    $('#prev').disabled=index===0 || (index===1 && excluded===0);
+    $('#next').disabled=index===99 || (index===98 && excluded===99);`)
+  .replaceAll("$('#completed').textContent=count+' / 100 solved';",`
+    const solved=count-Number(!!store.puzzles[excluded]?.completed);
+    $('#completed').textContent=daily?.locked?'Ranked':daily?solved+' / 99 solved':count+' / 100 solved';`)
+  .replace("pending='';state.draft='';render();if(state.completed)", "pending=ended()?'':state.draft||'';render();if(state.completed)")
   .replaceAll('function finish(message){state.completed=true;', `function finish(message){
     if (!state.completed) daily?.finish(GAME,index,state);
     state.completed=true;`)
