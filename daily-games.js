@@ -12,13 +12,21 @@
 
   function mount() {
     observer?.disconnect();
-    frame.contentWindow.location.replace('games/play.html?mode='+(locked || 'practice')+'#'+(current || api.featured));
+    frame.contentWindow.location.replace('/games/play.html?mode='+(locked || 'practice')+'#'+(current || api.featured));
   }
+  const rankedIndex = game => (serial+games.indexOf(game)*23)%100;
   const api = window.dailyGames = {
     featured: games[serial%4],
     get locked() { return locked; },
-    index: game => (serial+games.indexOf(game)*23)%100,
-    key: () => locked ? ':'+day+':'+owner : ':practice:'+day,
+    index: game => (rankedIndex(game)+(locked?0:47))%100,
+    practiceIndex(game,requested,previous) {
+      if (locked) return rankedIndex(game);
+      if (requested !== rankedIndex(game)) return requested;
+      const skipped = requested+(requested<previous?-1:1);
+      return skipped<0 || skipped>99 ? previous : skipped;
+    },
+    excluded: rankedIndex,
+    key: () => locked ? ':'+day+':'+owner : ':practice',
     opened(game) {
       current = game;
       const doc = frame.contentDocument;
@@ -48,7 +56,7 @@
     back.hidden = !locked;
     panel.hidden = true;
     panel.querySelector('ol').replaceChildren();
-    get('daily-title').textContent = i<0 ? 'Practice' : labels[i]+(locked?' · Ranked':' · Daily puzzle '+(api.index(current)+1));
+    get('daily-title').textContent = i<0 ? 'Practice' : labels[i]+(locked?' · Ranked':' · Practice');
     get('rank-info').textContent = i<0 ? 'Chess and Where at Fessy are open for practice.' :
       ['Fewest guesses wins.','Find five words. Accuracy is five divided by words submitted.','Fastest solve wins.','Fastest solve wins.'][i]+
       ' One ranked round per day. The clock runs from the first ranked start, including breaks. Ties go to the faster finish.';
@@ -65,7 +73,7 @@
       const token = await account.getIdToken();
       if (turn!==version) return;
       const res = await fetch('/.netlify/functions/rank',{
-        method:'POST', headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+        method:'POST', signal:AbortSignal.timeout(15000), headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
         body:JSON.stringify({action,game,day,result:pending})
       });
       if (!res.ok) throw Error();
@@ -118,6 +126,9 @@
   };
   window.addEventListener('fessy-auth',()=>{
     if (locked && owner!==user()?.uid) {
+      panel.querySelector('ol').replaceChildren();
+      status.textContent = '';
+      retry.hidden = back.hidden = true;
       version++;
       locked = owner = pending = null;
       panel.hidden = true;
@@ -127,5 +138,9 @@
   function rollover() { if (day!==today()) location.reload(); }
   setInterval(rollover,30000);
   document.addEventListener('visibilitychange',rollover);
+  window.addEventListener('pageshow',rollover);
+  panel.addEventListener('toggle',()=>{
+    if (panel.open && !panel.hidden && !locked && user()) send('read');
+  });
   mount();
 })();
