@@ -1,0 +1,29 @@
+name: Site verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: All pages • desktop, tablet, phones • light and dark
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the actual publish directory
+        run: sh .github/scripts/build-site.sh
+      - name: Check JavaScript syntax
+        run: |
+          for file in dist/*.js; do node --check "$file"; done
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify every page and interactive school bulletin
+        run: python .github/scripts/verify-site.py dist

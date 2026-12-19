@@ -1,6 +1,29 @@
 // Site settings (theme, text size, effects, account) and the Privacy Policy agreement.
 // Load this in <head> on every page so saved preferences apply before the page paints.
 (() => {
+  // Set the site-wide favicon before the page is painted.
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/svg+xml';
+    favicon.href = '/favicon.svg';
+    document.head.appendChild(favicon);
+  }
+
+  // Missing memorial photos must never be replaced with a fabricated portrait.
+  // Leave a respectful text fallback only if the real asset fails to load.
+  document.addEventListener('error', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || !img.getAttribute('src')?.endsWith('images/desmond.png')) return;
+    const frame = img.parentElement;
+    if (!frame) return;
+    frame.classList.add('photo-fallback');
+    const label = document.createElement('span');
+    label.className = 'mono';
+    label.textContent = 'In memory of Desmond Baugh';
+    img.replaceWith(label);
+  }, true);
+
   // Change POLICY_VERSION whenever the policy text changes: everyone is asked to agree again.
   const POLICY_VERSION = '2026-12-14';
   const POLICY_DATE = 'December 14, 2026';

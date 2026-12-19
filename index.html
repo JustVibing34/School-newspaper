@@ -12,6 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="magazine.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <script src="settings.js"></script>
   </head>
   <body>
@@ -114,14 +115,49 @@
 
         <div class="rose-divider"></div>
 
+        <section id="school-day" class="school-day" aria-labelledby="school-day-title">
+          <div class="section-head"><h2 id="school-day-title">Today at Fessy</h2><span class="mono red" id="school-day-date">School day · Eastern time</span></div>
+          <section class="sd-personal panel" id="school-personal" hidden aria-labelledby="personal-title">
+            <h2 id="personal-title" data-personal-name>Welcome back.</h2>
+            <label for="school-priority" class="mono">Show first this visit</label>
+            <select id="school-priority"><option value="dining">Dining</option><option value="campus">Campus &amp; weather</option><option value="athletics">Athletics</option></select>
+          </section>
+          <div id="sd-content">
+            <section id="sd-dining" class="sd-section" aria-labelledby="sd-dining-heading">
+              <div class="sd-subhead"><h3 id="sd-dining-heading">Dining Hall</h3><a class="mono red" href="lunch.html">Full lunch menu →</a></div>
+              <div class="sd-meals">
+                <article class="story sd-meal" data-meal="lunch"><div class="sd-subhead"><h3>Lunch</h3><span class="mono red">Everyone</span></div><div data-meal-content aria-live="polite"><p>Loading lunch…</p></div><a class="mono red sd-source" data-meal-source href="https://fessenden.flikisdining.com/menu/dining-hall/lunch" target="_blank" rel="noopener noreferrer">FLIK dining menu →</a></article>
+                <article class="story sd-meal" data-meal="breakfast"><div class="sd-subhead"><h3>Breakfast</h3><span class="mono red">Boarders</span></div><div data-meal-content aria-live="polite"><p>Loading breakfast…</p></div><a class="mono red sd-source" data-meal-source href="https://fessenden.flikisdining.com/menu/dining-hall/breakfast" target="_blank" rel="noopener noreferrer">FLIK dining menu →</a></article>
+                <article class="story sd-meal" data-meal="dinner"><div class="sd-subhead"><h3>Dinner</h3><span class="mono red">Boarders</span></div><div data-meal-content aria-live="polite"><p>Loading dinner…</p></div><a class="mono red sd-source" data-meal-source href="https://fessenden.flikisdining.com/menu/dining-hall/dinner" target="_blank" rel="noopener noreferrer">FLIK dining menu →</a></article>
+              </div>
+            </section>
+            <section id="sd-campus" class="sd-section" aria-labelledby="sd-campus-heading">
+              <div class="sd-subhead"><h3 id="sd-campus-heading">Campus &amp; weather</h3><a href="campus.html" class="mono red">Campus news →</a></div>
+              <div class="sd-duo">
+                <article class="story"><h3>Upcoming school events</h3><div data-school-events data-limit="7"></div><p class="sd-note">Calendar snapshot: Dec. 17, 2026. Dates may change.</p><a class="mono red sd-source" href="https://www.fessenden.org/calendar" target="_blank" rel="noopener noreferrer">Official school calendar →</a></article>
+                <article class="story"><span class="mono red">West Newton, MA</span><h3>Local weather</h3><div id="school-weather" aria-live="polite"><p>Loading weather…</p></div><a href="https://open-meteo.com/" class="mono red sd-source" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo →</a></article>
+              </div>
+            </section>
+            <section id="sd-athletics" class="sd-section" aria-labelledby="sd-athletics-heading">
+              <div class="sd-subhead"><h3 id="sd-athletics-heading">Athletics</h3><a class="mono red" href="sports.html">All sports →</a></div>
+              <article class="story"><h3>Upcoming varsity events</h3><div data-sports-events data-limit="6"></div><p class="sd-note">Calendar snapshot: Dec. 17, 2026. Confirm before attending.</p><a class="mono red sd-source" href="https://www.fessenden.org/athletics/calendar" target="_blank" rel="noopener noreferrer">Official athletics calendar →</a></article>
+              <div class="sd-sports" data-sport-offerings></div>
+              <a class="mono red sd-source" href="https://www.fessenden.org/athletics/athletic-offerings" target="_blank" rel="noopener noreferrer">Official seasonal sports offerings →</a>
+            </section>
+          </div>
+          <noscript><p>Enable JavaScript for live menus, weather and upcoming dates. The official dining and school calendar links remain available.</p></noscript>
+        </section>
+
+
+
         <div class="section-head">
           <h2>This Week</h2>
           <span class="mono red">Vol. 1</span>
         </div>
         <section class="row">
           <a class="story memoriam" href="desmond.html"><span class="mono"><span class="num">01</span>In Memoriam</span><h3>A Tribute to Desmond: Gone Too Soon, Never Forgotten.</h3><p>Remembering a leader, teammate, big brother, and Fessy Bear.</p></a>
-          <a class="story" href="sports.html"><span class="mono"><span class="num">02</span>Sports</span><h3>Championship season brings new energy to the stands.</h3><p>Fessy edged the rival school after a second-half surge.</p></a>
-          <a class="story" href="#"><span class="mono"><span class="num">03</span>Culture</span><h3>Performing arts showcase celebrates creativity and courage.</h3><p>Movement, shadows, and rhythm in a bold collaboration.</p></a>
+          <a class="story" href="sports.html"><span class="mono"><span class="num">02</span>Sports</span><h3>Fessenden athletics.</h3><p>Explore seasonal sports and upcoming varsity fixtures.</p></a>
+          <a class="story" href="arts.html"><span class="mono"><span class="num">03</span>Culture</span><h3>Arts and culture.</h3><p>Explore creative work and campus performances.</p></a>
         </section>
       </div>
 
@@ -149,7 +185,7 @@
           <span class="mono red">More sections</span>
         </div>
         <section class="row">
-          <a class="story" href="lunch.html"><span class="mono"><span class="num">04</span>Lunch</span><h3>Menu highlights</h3><p>Fresh bowls, hearty soups, and rotating specials.</p></a>
+          <a class="story" href="lunch.html"><span class="mono"><span class="num">04</span>Lunch</span><h3>Menu highlights</h3><p>Check the daily dining hall menu, updated from FLIK.</p></a>
           <a class="story" href="interviews.html"><span class="mono"><span class="num">05</span>Interviews</span><h3>Teacher spotlight</h3><p>The educators shaping classrooms, clubs, and daily life.</p></a>
           <a class="story" href="games.html"><span class="mono"><span class="num">06</span>Games</span><h3>Word scramble &amp; trivia</h3><p>Test your memory on school traditions and lore.</p></a>
         </section>
@@ -168,6 +204,8 @@
     <script src="script.js"></script>
     <script src="firebase-config.js"></script>
     <script src="auth.js"></script>
+    <script src="school-events.js"></script>
+    <script src="school-day.js"></script>
     <script src="handwrite.js"></script>
     <script src="tribute.js"></script>
   </body>

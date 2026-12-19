@@ -1,0 +1,4 @@
+# Build the complete static site from the repository and publish only runtime assets.
+[build]
+  command = "sh .github/scripts/build-site.sh"
+  publish = "dist"

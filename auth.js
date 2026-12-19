@@ -32,6 +32,7 @@
     if (!configured) return unavailable('Google sign-in isn’t set up yet (see README).');
     if (location.protocol === 'file:') return unavailable('Open the site from its web address (not as a file) to sign in.');
 
+    try {
     const [{ initializeApp }, authSdk] = await Promise.all([
       import(`${SDK}/firebase-app.js`),
       import(`${SDK}/firebase-auth.js`),
@@ -48,7 +49,9 @@
           await authSdk.signInWithPopup(auth, new authSdk.GoogleAuthProvider());
         } catch (err) {
           if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
-            toast('Sign-in didn’t work. Try again?');
+            toast(err.code === 'auth/unauthorized-domain'
+              ? 'Google sign-in is not enabled for this website address yet. Please contact the editors.'
+              : 'Sign-in didn’t work. Try again?');
           }
           console.warn(err);
         }
@@ -64,6 +67,10 @@
       FessyAuth.user = u;
       publish();
     });
+    } catch (err) {
+      unavailable('Google sign-in is temporarily unavailable. Please try again later.');
+      console.warn('Sign-in initialization failed', err);
+    }
   }
 
   // Sign-in button in the masthead; once signed in it becomes an avatar chip with a small account menu.
@@ -201,7 +208,10 @@
     const style = document.createElement('style');
     style.textContent = `
       .paper-price-row { align-items: center; padding-top: 12px; }
-      .auth-box { position: relative; margin-left: auto; z-index: 20; }
+      /* The menu must be above the newspaper's sticky navigation, including phones. */
+      .topbar:has(.auth-menu:not([hidden])) { z-index: 30; }
+      .auth-box { position: relative; margin-left: auto; z-index: 20; min-width: 0; }
+      .auth-btn.is-signed-in .auth-label { min-width: 0; max-width: min(160px, 35vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .auth-btn {
         display: inline-flex; align-items: center; gap: 10px;
         min-height: 44px; padding: 6px 18px 6px 6px;
