@@ -25,7 +25,7 @@
   }, true);
 
   // Change POLICY_VERSION whenever the policy text changes: everyone is asked to agree again.
-  const POLICY_VERSION = '2026-12-14';
+  const POLICY_VERSION = '2026-12-19';
   const POLICY_DATE = 'December 14, 2026';
   const KEYS = {
     prefs: 'fessy-settings',
